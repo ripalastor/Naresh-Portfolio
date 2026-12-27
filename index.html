@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Naresh Kumar | IT Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #f1f5f9;
+    line-height: 1.7;
+    transition: 0.3s;
+}
+
+header {
+    background: #172338;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h2 {
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 6px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.hero {
+    text-align: center;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.hero span {
+    color: #38bdf8;
+}
+
+.section-title {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 24px;
+    margin: 16px 0;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    padding: 10px 16px;
+    border-radius: 20px;
+}
+
+button, .button {
+    display: inline-block;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 11px 19px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 15px;
+    margin-right: 7px;
+}
+
+button:hover, .button:hover {
+    opacity: 0.8;
+}
+
+.extra-content {
+    display: none;
+    margin-top: 15px;
+}
+
+.contact-link {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.project-count {
+    color: #38bdf8;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    background: #0f172a;
+    color: white;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid #38bdf8;
+}
+
+#formMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #172338;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+body.light-mode header,
+body.light-mode footer {
+    background: #dbeafe;
+}
+
+body.light-mode nav a {
+    color: #1e293b;
+}
+
+body.light-mode .card,
+body.light-mode .skill {
+    background: white;
+    border-color: #94a3b8;
+}
+
+body.light-mode button,
+body.light-mode .button {
+    background: #0284c7;
+    color: white;
+}
+
+body.light-mode .form-group input,
+body.light-mode .form-group textarea {
+    background: white;
+    color: #1e293b;
+    border-color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        line-height: 2.2;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Naresh Kumar</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <h1>Hello, I'm <span>Naresh Kumar</span></h1>
+
+    <h3>Aspiring IT Professional</h3>
+
+    <p>
+        BSc Information Technology graduate
+        exploring web development and programming.
+    </p>
+
+    <a href="#contact" class="button">Contact Me</a>
+
+    <br>
+
+    <button id="themeButton">☀️ Light Mode</button>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="card">
+
+        <p>
+            I am a BSc Information Technology graduate
+            transitioning into the IT industry.
+
+            I have professional experience in B2C and B2B
+            sales and am developing my technical skills
+            in programming and web development.
+        </p>
+
+        <div class="extra-content" id="aboutMore">
+            <p>
+                My learning journey includes HTML, CSS,
+                JavaScript, Python and C++ basics.
+
+                I enjoy learning new technologies and
+                building practical projects.
+            </p>
+        </div>
+
+        <button class="toggleButton" data-target="aboutMore">
+            Read More
+        </button>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <h2 class="section-title">My Skills</h2>
+
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript Basics</div>
+        <div class="skill">Python Basics</div>
+        <div class="skill">C++ Basics</div>
+        <div class="skill">Networking Fundamentals</div>
+        <div class="skill">API Basics</div>
+    </div>
+
+    <br>
+
+    <a href="#projects" class="button">View Skills</a>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="section-title">My Projects</h2>
+
+    <div id="projectList"></div>
+
+    <p class="project-count" id="projectCount">
+        Total Projects: 2
+    </p>
+
+    <button id="addProjectButton">Add New Project</button>
+
+    <button id="removeProjectButton">Remove Last Project</button>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+    <h2 class="section-title">Work Experience</h2>
+
+    <div class="card">
+        <h3>PolicyBazaar.com</h3>
+        <p>Sales Executive</p>
+        <p>January 2022 – June 2025</p>
+    </div>
+
+    <div class="card">
+        <h3>Turtlemint Fintech Solutions</h3>
+        <p>Business Manager</p>
+        <p>May 2026 – September 2026</p>
+    </div>
+
+    <div class="extra-content" id="experienceMore">
+        <div class="card">
+            <p>
+                My professional experience helped me develop
+                customer communication, problem-solving
+                and business skills.
+            </p>
+        </div>
+    </div>
+
+    <button class="toggleButton" data-target="experienceMore">
+        View Details
+    </button>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="card">
+
+        <p>
+            Email:
+            <a class="contact-link"
+               href="mailto:nareshk2199@gmail.com">
+               nareshk2199@gmail.com
+            </a>
+        </p>
+
+        <p>Phone: +91 7447458977</p>
+
+        <p>Location: Mumbai, India</p>
+
+        <p>
+            LinkedIn:
+            <a class="contact-link"
+               href="https://linkedin.com/in/nareshkumar666"
+               target="_blank">
+               View Profile
+            </a>
+        </p>
+
+    </div>
+
+    <!-- CONTACT FORM -->
+
+    <div class="card">
+
+        <h3>Send Me a Message</h3>
+
+        <form id="contactForm" class="contact-form">
+
+            <div class="form-group">
+                <label for="visitorName">Your Name</label>
+                <input
+                    type="text"
+                    id="visitorName"
+                    placeholder="Enter your name"
+                    required
+                    minlength="2"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="visitorEmail">Your Email</label>
+                <input
+                    type="email"
+                    id="visitorEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="visitorMessage">Your Message</label>
+                <textarea
+                    id="visitorMessage"
+                    placeholder="Write your message..."
+                    required
+                    minlength="5"
+                ></textarea>
+            </div>
+
+            <button type="submit">Submit Message</button>
+
+            <p id="formMessage" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Naresh Kumar | Personal Portfolio</p>
+</footer>
+
+<script>
+
+// 1. LIGHT AND DARK MODE WITH LOCAL STORAGE
+
+const themeButton = document.getElementById("themeButton");
+
+// Read the saved theme when the website opens.
+
+const savedTheme = localStorage.getItem("portfolioTheme");
+
+if (savedTheme === "light") {
+
+    document.body.classList.add("light-mode");
+    themeButton.textContent = "🌙 Dark Mode";
+
+}
+
+themeButton.addEventListener("click", function() {
+
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+
+        themeButton.textContent = "🌙 Dark Mode";
+
+        localStorage.setItem("portfolioTheme", "light");
+
+    } else {
+
+        themeButton.textContent = "☀️ Light Mode";
+
+        localStorage.setItem("portfolioTheme", "dark");
+
+    }
+
+});
+
+
+// 2. READ MORE BUTTONS
+
+const toggleButtons = document.querySelectorAll(".toggleButton");
+
+toggleButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const targetId = button.getAttribute("data-target");
+        const content = document.getElementById(targetId);
+
+        if (content.style.display === "block") {
+
+            content.style.display = "none";
+
+            if (targetId === "aboutMore") {
+                button.textContent = "Read More";
+            } else {
+                button.textContent = "View Details";
+            }
+
+        } else {
+
+            content.style.display = "block";
+
+            if (targetId === "aboutMore") {
+                button.textContent = "Read Less";
+            } else {
+                button.textContent = "Hide Details";
+            }
+
+        }
+
+    });
+
+});
+
+
+// 3. PROJECT DATA
+
+const defaultProjects = [
+    {
+        title: "Personal Portfolio Website",
+        description: "A responsive personal portfolio built using HTML, CSS and JavaScript.",
+        status: "In Progress"
+    },
+    {
+        title: "Python Expense Tracker",
+        description: "A planned beginner project to record and track daily expenses using Python.",
+        status: "Planned"
+    }
+];
+
+
+// 4. LOAD SAVED PROJECTS
+
+let projects = JSON.parse(
+    localStorage.getItem("portfolioProjects")
+);
+
+if (!Array.isArray(projects)) {
+
+    projects = defaultProjects;
+
+}
+
+
+// 5. PROJECT ELEMENTS
+
+const projectList = document.getElementById("projectList");
+
+const projectCount = document.getElementById("projectCount");
+
+const addProjectButton =
+    document.getElementById("addProjectButton");
+
+const removeProjectButton =
+    document.getElementById("removeProjectButton");
+
+
+// 6. DISPLAY PROJECTS
+
+function displayProjects() {
+
+    projectList.innerHTML = "";
+
+    projects.forEach(function(project) {
+
+        const newProject = document.createElement("div");
+
+        newProject.className = "card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = project.title;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + project.status;
+
+        newProject.appendChild(heading);
+        newProject.appendChild(description);
+        newProject.appendChild(status);
+
+        projectList.appendChild(newProject);
+
+    });
+
+    projectCount.textContent =
+        "Total Projects: " + projects.length;
+
+}
+
+
+// 7. SAVE PROJECTS
+
+function saveProjects() {
+
+    localStorage.setItem(
+        "portfolioProjects",
+        JSON.stringify(projects)
+    );
+
+}
+
+
+// 8. ADD PROJECT
+
+addProjectButton.addEventListener("click", function() {
+
+    const newProject = {
+        title: "JavaScript Practice Project",
+        description: "A project created using JavaScript DOM and Local Storage.",
+        status: "Learning"
+    };
+
+    projects.push(newProject);
+
+    saveProjects();
+
+    displayProjects();
+
+});
+
+
+// 9. REMOVE PROJECT
+
+removeProjectButton.addEventListener("click", function() {
+
+    if (projects.length > 0) {
+
+        projects.pop();
+
+        saveProjects();
+
+        displayProjects();
+
+    } else {
+
+        alert("There are no projects left to remove!");
+
+    }
+
+});
+
+
+// 10. DISPLAY PROJECTS WHEN WEBSITE OPENS
+
+displayProjects();
+
+
+// 11. CONTACT FORM
+
+const contactForm = document.getElementById("contactForm");
+
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("visitorName").value.trim();
+
+    const email =
+        document.getElementById("visitorEmail").value.trim();
+
+    const message =
+        document.getElementById("visitorMessage").value.trim();
+
+    if (name === "" || email === "" || message === "") {
+
+        formMessage.textContent = "Please fill in all fields.";
+
+        return;
+
+    }
+
+    formMessage.textContent =
+        "Thank you, " + name + "! Your message has been entered successfully.";
+
+    contactForm.reset();
+
+});
+
+</script>
+
+</body>
+</html>
