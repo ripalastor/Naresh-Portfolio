@@ -135,6 +135,10 @@ button:hover, .button:hover {
     font-weight: bold;
 }
 
+.project-button {
+    margin-top: 12px;
+}
+
 /* CONTACT FORM */
 
 .contact-form {
@@ -347,7 +351,7 @@ body.light-mode .form-group textarea {
     <div id="projectList"></div>
 
     <p class="project-count" id="projectCount">
-        Total Projects: 2
+        Total Projects: 3
     </p>
 
     <button id="addProjectButton">Add New Project</button>
@@ -560,6 +564,12 @@ const defaultProjects = [
         title: "Python Expense Tracker",
         description: "A planned beginner project to record and track daily expenses using Python.",
         status: "Planned"
+    },
+    {
+        title: "JavaScript To-Do List App",
+        description: "An interactive task management application built using HTML, CSS, JavaScript and Local Storage.",
+        status: "Completed",
+        link: "https://ripalastor.github.io/Naresh-Portfolio/todo.html"
     }
 ];
 
@@ -573,6 +583,25 @@ let projects = JSON.parse(
 if (!Array.isArray(projects)) {
 
     projects = defaultProjects;
+
+} else {
+
+    // ADD TODO PROJECT TO EXISTING SAVED PROJECTS
+
+    const todoExists = projects.some(function(project) {
+        return project.title === "JavaScript To-Do List App";
+    });
+
+    if (!todoExists) {
+        projects.push(defaultProjects[2]);
+    } else {
+        projects = projects.map(function(project) {
+            if (project.title === "JavaScript To-Do List App") {
+                project.link = defaultProjects[2].link;
+            }
+            return project;
+        });
+    }
 
 }
 
@@ -614,6 +643,22 @@ function displayProjects() {
         newProject.appendChild(heading);
         newProject.appendChild(description);
         newProject.appendChild(status);
+
+        // SHOW LIVE PROJECT BUTTON WHEN A LINK EXISTS
+
+        if (project.link) {
+
+            const projectLink = document.createElement("a");
+
+            projectLink.href = project.link;
+            projectLink.textContent = "Open Live Project";
+            projectLink.className = "button project-button";
+            projectLink.target = "_blank";
+            projectLink.rel = "noopener noreferrer";
+
+            newProject.appendChild(projectLink);
+
+        }
 
         projectList.appendChild(newProject);
 
@@ -677,8 +722,9 @@ removeProjectButton.addEventListener("click", function() {
 });
 
 
-// 10. DISPLAY PROJECTS WHEN WEBSITE OPENS
+// 10. SAVE AND DISPLAY PROJECTS WHEN WEBSITE OPENS
 
+saveProjects();
 displayProjects();
 
 
