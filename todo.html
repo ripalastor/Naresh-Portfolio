@@ -4,394 +4,383 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Task Dashboard</title>
+
+<title>Naresh Kumar | IT Portfolio</title>
+
+<meta name="description" content="Naresh Kumar's personal IT portfolio showcasing web development projects, technical skills and professional experience.">
 
 <style>
 :root {
-    --bg: #f3f5fb;
-    --card: #ffffff;
-    --text: #20243a;
-    --muted: #747b91;
-    --border: #e5e8f0;
-    --primary: #6558e8;
-    --primary-light: #eeecff;
-    --shadow: 0 8px 25px rgba(30, 35, 80, 0.06);
+    --bg: #0b1120;
+    --surface: #151f32;
+    --surface2: #1c2940;
+    --text: #f1f5f9;
+    --muted: #a4b1c5;
+    --primary: #38bdf8;
+    --border: #2c3b52;
+    --shadow: 0 12px 30px rgba(0,0,0,0.15);
 }
 
-body.dark {
-    --bg: #111322;
-    --card: #1c2033;
-    --text: #f2f3ff;
-    --muted: #a2a8bd;
-    --border: #34394f;
-    --primary: #958bff;
-    --primary-light: #302c52;
-    --shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+body.light-mode {
+    --bg: #f3f7fc;
+    --surface: #ffffff;
+    --surface2: #eaf2fb;
+    --text: #172338;
+    --muted: #5d6b80;
+    --primary: #0284c7;
+    --border: #d8e2ee;
+    --shadow: 0 12px 30px rgba(30,60,100,0.08);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    min-height: 100vh;
-    padding: 22px 14px;
+    line-height: 1.7;
     transition: 0.3s;
 }
 
-.container {
-    max-width: 950px;
-    margin: auto;
+a {
+    text-decoration: none;
 }
 
 header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-header h1 {
-    font-size: 25px;
-    margin-bottom: 5px;
-}
-
-header p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.theme-btn {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 11px 14px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 17px;
-}
-
-.welcome {
-    background: linear-gradient(120deg, #6558e8, #9184ff);
-    color: white;
-    border-radius: 20px;
-    padding: 24px;
-    margin-bottom: 22px;
-    box-shadow: var(--shadow);
-}
-
-.welcome h2 {
-    font-size: 21px;
-    margin-bottom: 8px;
-}
-
-.welcome p {
-    font-size: 14px;
-    opacity: 0.9;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 13px;
-    margin-bottom: 22px;
-}
-
-.stat-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 18px 14px;
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-}
-
-.stat-card p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 10px;
-}
-
-.stat-card h3 {
-    font-size: 25px;
-}
-
-.progress-card {
-    background: var(--card);
-    padding: 20px;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    margin-bottom: 22px;
-}
-
-.progress-heading {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 13px;
-    font-size: 14px;
-}
-
-.progress-heading span {
+header h2 {
     color: var(--primary);
+    font-size: 22px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: var(--text);
+    font-size: 13px;
     font-weight: bold;
 }
 
-.progress-track {
-    width: 100%;
-    height: 10px;
-    background: var(--border);
-    border-radius: 20px;
-    overflow: hidden;
+nav a:hover {
+    color: var(--primary);
 }
 
-.progress-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #6558e8, #a18cff);
-    border-radius: 20px;
-    transition: width 0.4s;
+section {
+    padding: 65px 8%;
+    scroll-margin-top: 75px;
 }
 
-.section {
-    background: var(--card);
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 85px;
+    padding-bottom: 85px;
+    background:
+        radial-gradient(circle at top, rgba(56,189,248,0.13), transparent 60%);
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--primary);
+    background: var(--surface2);
     border: 1px solid var(--border);
-    padding: 20px;
-    border-radius: 18px;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 13px;
     margin-bottom: 20px;
-    box-shadow: var(--shadow);
 }
 
-.section h2 {
-    font-size: 18px;
+.hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.2;
     margin-bottom: 16px;
 }
 
-.add-form {
-    display: grid;
-    grid-template-columns: 1fr 130px 145px;
-    gap: 10px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 14px;
-    outline: none;
-    min-width: 0;
-}
-
-input:focus, select:focus {
-    border-color: var(--primary);
-}
-
-.add-btn {
-    grid-column: 1 / -1;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 13px;
-    border-radius: 10px;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.add-btn:active, .action-btn:active, .theme-btn:active {
-    transform: scale(0.97);
-}
-
-.toolbar {
-    display: grid;
-    grid-template-columns: 1fr 170px;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-}
-
-.filter-btn {
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    padding: 9px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.filter-btn.active {
-    background: var(--primary);
-    color: white;
-    border-color: var(--primary);
-}
-
-.task-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.task {
-    border: 1px solid var(--border);
-    padding: 15px;
-    border-radius: 13px;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--bg);
-}
-
-.task-check {
-    width: 19px;
-    height: 19px;
-    margin-top: 3px;
-    accent-color: var(--primary);
-    flex-shrink: 0;
-}
-
-.task-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.task-title {
-    font-size: 14px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.task.completed .task-title {
-    text-decoration: line-through;
-    color: var(--muted);
-}
-
-.task-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 9px;
-}
-
-.tag {
-    font-size: 11px;
-    padding: 5px 8px;
-    border-radius: 20px;
-    background: var(--primary-light);
+.hero h1 span {
     color: var(--primary);
 }
 
-.priority-high {
-    background: #ffe5e5;
-    color: #d12c2c;
+.hero h3 {
+    font-size: 20px;
+    margin-bottom: 14px;
 }
 
-.priority-medium {
-    background: #fff0d6;
-    color: #a96800;
+.hero p {
+    color: var(--muted);
+    max-width: 620px;
+    margin: auto;
 }
 
-.priority-low {
-    background: #ddf6e7;
-    color: #168047;
+.hero-buttons {
+    margin-top: 25px;
 }
 
-.task-actions {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-}
-
-.action-btn {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    padding: 7px 9px;
+.button, button {
+    display: inline-block;
+    background: var(--primary);
+    color: #07111f;
+    border: none;
+    padding: 11px 19px;
     border-radius: 8px;
     cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 6px 5px 6px 0;
+    transition: 0.2s;
+}
+
+.button:hover, button:hover {
+    opacity: 0.82;
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin: 16px 0;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 17px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+.skill:hover {
+    border-color: var(--primary);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.project-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project-status {
+    display: inline-block;
+    background: var(--surface2);
+    border-radius: 20px;
+    padding: 5px 10px;
+    margin-top: 13px;
     font-size: 12px;
 }
 
-.delete-btn {
-    color: #e34c4c;
+.project-button {
+    margin-top: auto;
+    padding-top: 12px;
 }
 
-.empty {
-    text-align: center;
-    padding: 30px 10px;
-    color: var(--muted);
+.project-count {
+    color: var(--primary);
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.extra-content {
+    display: none;
+    margin-top: 15px;
+}
+
+.contact-link {
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.contact-form {
+    max-width: 650px;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--primary);
+}
+
+#formMessage {
+    margin-top: 12px;
+    color: var(--primary);
+    font-weight: bold;
     font-size: 14px;
+}
+
+.form-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.project-actions {
+    margin-top: 15px;
 }
 
 footer {
     text-align: center;
+    padding: 25px 15px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
     color: var(--muted);
-    font-size: 12px;
-    padding: 12px;
+    font-size: 13px;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 17px 11px;
+@media (max-width: 700px) {
+    header {
+        justify-content: center;
+        text-align: center;
+        padding: 14px 5%;
     }
 
-    header h1 {
-        font-size: 21px;
+    nav {
+        justify-content: center;
+        gap: 10px 14px;
     }
 
-    .welcome {
-        padding: 20px;
+    nav a {
+        font-size: 12px;
     }
 
-    .stats {
-        gap: 8px;
+    section {
+        padding: 48px 6%;
     }
 
-    .stat-card {
-        padding: 14px 10px;
+    .hero {
+        min-height: 400px;
     }
 
-    .stat-card h3 {
-        font-size: 22px;
+    .hero h1 {
+        font-size: 34px;
     }
 
-    .add-form {
+    .section-title {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+
+    .project-grid {
         grid-template-columns: 1fr;
-    }
-
-    .add-btn {
-        grid-column: auto;
-    }
-
-    .toolbar {
-        grid-template-columns: 1fr;
-    }
-
-    .section {
-        padding: 15px;
-    }
-
-    .task {
-        flex-wrap: wrap;
-    }
-
-    .task-actions {
-        width: 100%;
-        padding-left: 30px;
     }
 }
 </style>
@@ -399,329 +388,573 @@ footer {
 
 <body>
 
-<div class="container">
-
 <header>
-    <div>
-        <h1>My Task Dashboard</h1>
-        <p>Plan your day. Achieve your goals.</p>
-    </div>
-    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    <h2>Naresh Kumar</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </nav>
 </header>
 
-<section class="welcome">
-    <h2>Welcome Back! 👋</h2>
-    <p>Stay organized and make every day productive.</p>
-</section>
+<!-- HOME -->
 
-<section class="stats">
-    <div class="stat-card">
-        <p>Total Tasks</p>
-        <h3 id="totalCount">0</h3>
-    </div>
+<section class="hero" id="home">
+    <div class="hero-content">
 
-    <div class="stat-card">
-        <p>Pending</p>
-        <h3 id="pendingCount">0</h3>
-    </div>
+        <div class="hero-label">Welcome to My Portfolio</div>
 
-    <div class="stat-card">
-        <p>Completed</p>
-        <h3 id="completedCount">0</h3>
-    </div>
-</section>
+        <h1>Hello, I'm <span>Naresh Kumar</span></h1>
 
-<section class="progress-card">
-    <div class="progress-heading">
-        <strong>Today's Progress</strong>
-        <span id="progressText">0%</span>
-    </div>
+        <h3>Aspiring IT Professional</h3>
 
-    <div class="progress-track">
-        <div class="progress-fill" id="progressBar"></div>
+        <p>
+            BSc Information Technology graduate transitioning
+            into the IT industry, exploring web development,
+            programming and practical technology projects.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="button">Explore My Projects</a>
+            <a href="#contact" class="button button-outline">Contact Me</a>
+        </div>
+
+        <button id="themeButton">☀️ Light Mode</button>
+
     </div>
 </section>
 
-<section class="section">
-    <h2>➕ Add New Task</h2>
+<!-- ABOUT -->
 
-    <div class="add-form">
-        <input type="text" id="taskInput" placeholder="Enter your task">
+<section id="about">
+<div class="container">
 
-        <select id="priorityInput">
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
-            <option value="Low">Low</option>
-        </select>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Get to know me and my journey.</p>
 
-        <input type="date" id="dateInput">
+    <div class="card">
 
-        <button class="add-btn" onclick="addTask()">+ Add Task</button>
+        <p>
+            I am a BSc Information Technology graduate
+            transitioning into the IT industry.
+
+            I have professional experience in B2C and B2B
+            sales and am developing my technical skills
+            in programming and web development.
+        </p>
+
+        <div class="extra-content" id="aboutMore">
+            <p>
+                My learning journey includes HTML, CSS,
+                JavaScript, Python and C++ basics.
+
+                I enjoy learning new technologies and
+                building practical projects.
+
+                I have developed and published my personal
+                portfolio website and a JavaScript To-Do
+                Dashboard using GitHub Pages.
+
+                My goal is to continue improving my
+                technical knowledge and gain opportunities
+                to work on real-world IT projects.
+            </p>
+        </div>
+
+        <button class="toggleButton" data-target="aboutMore">
+            Read More
+        </button>
+
     </div>
+</div>
 </section>
 
-<section class="section">
-    <h2>📋 Your Tasks</h2>
+<!-- SKILLS -->
 
-    <div class="toolbar">
-        <input type="text" id="searchInput" placeholder="🔍 Search tasks..." oninput="renderTasks()">
+<section id="skills">
+<div class="container">
 
-        <select id="sortInput" onchange="renderTasks()">
-            <option value="newest">Newest First</option>
-            <option value="priority">Priority</option>
-            <option value="dueDate">Due Date</option>
-        </select>
+    <h2 class="section-title">My Technical Skills</h2>
+    <p class="section-subtitle">
+        Technologies and fundamentals I am learning.
+    </p>
+
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript Basics</div>
+        <div class="skill">Python Basics</div>
+        <div class="skill">C++ Basics</div>
+        <div class="skill">Networking Fundamentals</div>
+        <div class="skill">API Basics</div>
+        <div class="skill">GitHub Basics</div>
+        <div class="skill">Responsive Web Design</div>
+        <div class="skill">Local Storage</div>
     </div>
 
-    <div class="filters">
-        <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
-        <button class="filter-btn" onclick="filterTasks('pending', this)">Pending</button>
-        <button class="filter-btn" onclick="filterTasks('completed', this)">Completed</button>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-subtitle">
+        Practical projects built during my learning journey.
+    </p>
+
+    <div class="project-grid" id="projectList"></div>
+
+    <p class="project-count" id="projectCount">
+        Total Projects: 3
+    </p>
+
+    <div class="project-actions">
+        <button id="addProjectButton">Add Practice Project</button>
+        <button id="removeProjectButton" class="button-outline">
+            Remove Last Project
+        </button>
     </div>
 
-    <div class="task-list" id="taskList"></div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="container">
+
+    <h2 class="section-title">Work Experience</h2>
+    <p class="section-subtitle">
+        My professional background.
+    </p>
+
+    <div class="card">
+        <h3>PolicyBazaar.com</h3>
+        <p><strong>Sales Executive</strong></p>
+        <p>January 2022 – June 2025</p>
+    </div>
+
+    <div class="card">
+        <h3>Turtlemint Fintech Solutions</h3>
+        <p><strong>Business Manager</strong></p>
+        <p>May 2026 – September 2026</p>
+    </div>
+
+    <div class="extra-content" id="experienceMore">
+        <div class="card">
+            <h3>Professional Skills</h3>
+            <p>
+                My professional experience helped me develop
+                customer communication, problem-solving,
+                relationship management and business skills.
+            </p>
+        </div>
+    </div>
+
+    <button class="toggleButton" data-target="experienceMore">
+        View Details
+    </button>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container">
+
+    <h2 class="section-title">Education</h2>
+
+    <div class="card">
+        <h3>Bachelor of Science in Information Technology</h3>
+        <p>St. Peter's College of Arts, Science & Commerce</p>
+        <p>July 2018 – March 2022</p>
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-subtitle">
+        Feel free to connect with me.
+    </p>
+
+    <div class="card">
+
+        <p>
+            <strong>Email:</strong>
+            <a class="contact-link"
+               href="mailto:nareshk2199@gmail.com">
+               nareshk2199@gmail.com
+            </a>
+        </p>
+
+        <p><strong>Phone:</strong> +91 7447458977</p>
+
+        <p><strong>Location:</strong> Mumbai, India</p>
+
+        <p>
+            <strong>LinkedIn:</strong>
+            <a class="contact-link"
+               href="https://linkedin.com/in/nareshkumar666"
+               target="_blank"
+               rel="noopener noreferrer">
+               View LinkedIn Profile
+            </a>
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Send Me a Message</h3>
+
+        <form id="contactForm" class="contact-form">
+
+            <div class="form-group">
+                <label for="visitorName">Your Name</label>
+                <input type="text" id="visitorName"
+                    placeholder="Enter your name"
+                    required minlength="2">
+            </div>
+
+            <div class="form-group">
+                <label for="visitorEmail">Your Email</label>
+                <input type="email" id="visitorEmail"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="visitorMessage">Your Message</label>
+                <textarea id="visitorMessage"
+                    placeholder="Write your message..."
+                    required minlength="5"></textarea>
+            </div>
+
+            <button type="submit">Submit Message</button>
+
+            <p id="formMessage" aria-live="polite"></p>
+
+            <p class="form-note">
+                Demo form: messages are not sent or stored.
+                Please use the email link above to contact me.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
 </section>
 
 <footer>
-    Built with HTML, CSS and JavaScript ❤️
+    <p>© 2026 Naresh Kumar | Personal IT Portfolio</p>
+    <p>Built with HTML, CSS and JavaScript.</p>
 </footer>
 
-</div>
-
 <script>
-let tasks = JSON.parse(localStorage.getItem("myTasks")) || [];
-let currentFilter = "all";
 
-// Keep older saved tasks compatible
-tasks = tasks.map((task, index) => ({
-    ...task,
-    id: task.id || Date.now() + index,
-    text: task.text || "",
-    completed: Boolean(task.completed),
-    priority: task.priority || "Medium",
-    dueDate: task.dueDate || "",
-    createdAt: task.createdAt || Date.now()
-}));
+// 1. THEME MANAGEMENT
 
-function saveTasks() {
-    localStorage.setItem("myTasks", JSON.stringify(tasks));
+const themeButton = document.getElementById("themeButton");
+
+function updateThemeButton() {
+    themeButton.textContent =
+        document.body.classList.contains("light-mode")
+        ? "🌙 Dark Mode"
+        : "☀️ Light Mode";
 }
 
-function addTask() {
-    const input = document.getElementById("taskInput");
-    const priority = document.getElementById("priorityInput").value;
-    const dueDate = document.getElementById("dateInput").value;
-    const text = input.value.trim();
+const savedTheme = localStorage.getItem("portfolioTheme");
 
-    if (!text) {
-        alert("Please enter a task!");
-        return;
-    }
-
-    tasks.push({
-        id: Date.now(),
-        text: text,
-        completed: false,
-        priority: priority,
-        dueDate: dueDate,
-        createdAt: Date.now()
-    });
-
-    input.value = "";
-    document.getElementById("dateInput").value = "";
-
-    saveTasks();
-    renderTasks();
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
 }
 
-function toggleTask(id) {
-    tasks = tasks.map(task =>
-        task.id === id
-            ? {...task, completed: !task.completed}
-            : task
+updateThemeButton();
+
+themeButton.addEventListener("click", function() {
+
+    document.body.classList.toggle("light-mode");
+
+    const isLight =
+        document.body.classList.contains("light-mode");
+
+    localStorage.setItem(
+        "portfolioTheme",
+        isLight ? "light" : "dark"
     );
 
-    saveTasks();
-    renderTasks();
-}
+    updateThemeButton();
 
-function editTask(id) {
-    const task = tasks.find(task => task.id === id);
-    if (!task) return;
+});
 
-    const updatedText = prompt("Edit your task:", task.text);
 
-    if (updatedText !== null && updatedText.trim() !== "") {
-        task.text = updatedText.trim();
-        saveTasks();
-        renderTasks();
-    }
-}
+// 2. READ MORE BUTTONS
 
-function deleteTask(id) {
-    if (!confirm("Are you sure you want to delete this task?")) return;
+document.querySelectorAll(".toggleButton").forEach(function(button) {
 
-    tasks = tasks.filter(task => task.id !== id);
+    button.addEventListener("click", function() {
 
-    saveTasks();
-    renderTasks();
-}
+        const targetId = button.getAttribute("data-target");
+        const content = document.getElementById(targetId);
 
-function filterTasks(filter, button) {
-    currentFilter = filter;
+        const isOpen = content.style.display === "block";
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
-    });
+        content.style.display = isOpen ? "none" : "block";
 
-    button.classList.add("active");
-    renderTasks();
-}
-
-function updateStats() {
-    const total = tasks.length;
-    const completed = tasks.filter(task => task.completed).length;
-    const pending = total - completed;
-
-    const percentage = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
-
-    document.getElementById("totalCount").textContent = total;
-    document.getElementById("pendingCount").textContent = pending;
-    document.getElementById("completedCount").textContent = completed;
-
-    document.getElementById("progressText").textContent = percentage + "%";
-    document.getElementById("progressBar").style.width = percentage + "%";
-}
-
-function renderTasks() {
-    const list = document.getElementById("taskList");
-    const search = document.getElementById("searchInput").value.toLowerCase();
-    const sort = document.getElementById("sortInput").value;
-
-    let filtered = tasks.filter(task => {
-        const matchesSearch = task.text.toLowerCase().includes(search);
-
-        const matchesFilter =
-            currentFilter === "all" ||
-            (currentFilter === "pending" && !task.completed) ||
-            (currentFilter === "completed" && task.completed);
-
-        return matchesSearch && matchesFilter;
-    });
-
-    if (sort === "newest") {
-        filtered.sort((a, b) => b.createdAt - a.createdAt);
-    } else if (sort === "priority") {
-        const order = {High: 1, Medium: 2, Low: 3};
-        filtered.sort((a, b) =>
-            (order[a.priority] || 2) - (order[b.priority] || 2)
-        );
-    } else if (sort === "dueDate") {
-        filtered.sort((a, b) => {
-            if (!a.dueDate) return 1;
-            if (!b.dueDate) return -1;
-            return a.dueDate.localeCompare(b.dueDate);
-        });
-    }
-
-    list.innerHTML = "";
-
-    if (filtered.length === 0) {
-        list.innerHTML = '<div class="empty">No tasks found. Add a new task! ✨</div>';
-    }
-
-    filtered.forEach(task => {
-        const div = document.createElement("div");
-        div.className = "task" + (task.completed ? " completed" : "");
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.className = "task-check";
-        checkbox.checked = task.completed;
-        checkbox.addEventListener("change", () => toggleTask(task.id));
-
-        const content = document.createElement("div");
-        content.className = "task-content";
-
-        const title = document.createElement("div");
-        title.className = "task-title";
-        title.textContent = task.text;
-
-        const meta = document.createElement("div");
-        meta.className = "task-meta";
-
-        const priority = document.createElement("span");
-        priority.className = "tag priority-" + task.priority.toLowerCase();
-        priority.textContent = task.priority + " Priority";
-        meta.appendChild(priority);
-
-        if (task.dueDate) {
-            const due = document.createElement("span");
-            due.className = "tag";
-            due.textContent = "Due: " + task.dueDate;
-            meta.appendChild(due);
+        if (targetId === "aboutMore") {
+            button.textContent = isOpen ? "Read More" : "Read Less";
+        } else {
+            button.textContent = isOpen ? "View Details" : "Hide Details";
         }
 
-        const status = document.createElement("span");
-        status.className = "tag";
-        status.textContent = task.completed ? "Completed" : "Pending";
-        meta.appendChild(status);
-
-        content.appendChild(title);
-        content.appendChild(meta);
-
-        const actions = document.createElement("div");
-        actions.className = "task-actions";
-
-        const edit = document.createElement("button");
-        edit.className = "action-btn";
-        edit.textContent = "✏️ Edit";
-        edit.addEventListener("click", () => editTask(task.id));
-
-        const remove = document.createElement("button");
-        remove.className = "action-btn delete-btn";
-        remove.textContent = "🗑 Delete";
-        remove.addEventListener("click", () => deleteTask(task.id));
-
-        actions.appendChild(edit);
-        actions.appendChild(remove);
-
-        div.appendChild(checkbox);
-        div.appendChild(content);
-        div.appendChild(actions);
-
-        list.appendChild(div);
     });
 
-    updateStats();
-}
+});
 
-function toggleTheme() {
-    document.body.classList.toggle("dark");
 
-    const isDark = document.body.classList.contains("dark");
+// 3. DEFAULT PROJECTS
 
-    localStorage.setItem("todoTheme", isDark ? "dark" : "light");
-    document.getElementById("themeBtn").textContent =
-        isDark ? "☀️" : "🌙";
-}
-
-function loadTheme() {
-    const savedTheme = localStorage.getItem("todoTheme");
-
-    if (savedTheme === "dark") {
-        document.body.classList.add("dark");
-        document.getElementById("themeBtn").textContent = "☀️";
-    } else {
-        document.getElementById("themeBtn").textContent = "🌙";
+const defaultProjects = [
+    {
+        title: "Personal Portfolio Website",
+        description: "A responsive personal portfolio built using HTML, CSS and JavaScript.",
+        status: "In Progress"
+    },
+    {
+        title: "Python Expense Tracker",
+        description: "A planned beginner project to record and track daily expenses using Python.",
+        status: "Planned"
+    },
+    {
+        title: "JavaScript To-Do Dashboard",
+        description: "A responsive task management dashboard featuring task priorities, due dates, search, sorting, filters, progress tracking and Local Storage.",
+        status: "Completed",
+        link: "https://ripalastor.github.io/Naresh-Portfolio/todo.html"
     }
+];
+
+
+// 4. LOAD SAVED PROJECTS
+
+let projects = JSON.parse(
+    localStorage.getItem("portfolioProjects")
+);
+
+if (!Array.isArray(projects)) {
+
+    projects = defaultProjects;
+
+} else {
+
+    const todoIndex = projects.findIndex(function(project) {
+        return project.title === "JavaScript To-Do List App" ||
+               project.title === "JavaScript To-Do Dashboard";
+    });
+
+    if (todoIndex !== -1) {
+
+        projects[todoIndex] = defaultProjects[2];
+
+    } else {
+
+        projects.push(defaultProjects[2]);
+
+    }
+
+    const portfolioExists = projects.some(function(project) {
+        return project.title === "Personal Portfolio Website";
+    });
+
+    if (!portfolioExists) {
+        projects.unshift(defaultProjects[0]);
+    }
+
 }
 
-loadTheme();
-saveTasks();
-renderTasks();
+
+// 5. PROJECT ELEMENTS
+
+const projectList = document.getElementById("projectList");
+const projectCount = document.getElementById("projectCount");
+
+const addProjectButton =
+    document.getElementById("addProjectButton");
+
+const removeProjectButton =
+    document.getElementById("removeProjectButton");
+
+
+// 6. DISPLAY PROJECTS
+
+function displayProjects() {
+
+    projectList.innerHTML = "";
+
+    projects.forEach(function(project) {
+
+        const card = document.createElement("div");
+        card.className = "project-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = project.title;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const status = document.createElement("span");
+        status.className = "project-status";
+        status.textContent = "Status: " + project.status;
+
+        card.appendChild(heading);
+        card.appendChild(description);
+        card.appendChild(status);
+
+        if (project.link) {
+
+            const link = document.createElement("a");
+
+            link.href = project.link;
+            link.textContent = "Open Live Project";
+            link.className = "button project-button";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            card.appendChild(link);
+
+        }
+
+        projectList.appendChild(card);
+
+    });
+
+    projectCount.textContent =
+        "Total Projects: " + projects.length;
+
+}
+
+
+// 7. SAVE PROJECTS
+
+function saveProjects() {
+
+    localStorage.setItem(
+        "portfolioProjects",
+        JSON.stringify(projects)
+    );
+
+}
+
+
+// 8. ADD PRACTICE PROJECT
+
+addProjectButton.addEventListener("click", function() {
+
+    const newProject = {
+        title: "JavaScript Practice Project",
+        description: "A practice project created using JavaScript DOM manipulation and Local Storage.",
+        status: "Learning"
+    };
+
+    projects.push(newProject);
+
+    saveProjects();
+    displayProjects();
+
+});
+
+
+// 9. REMOVE LAST PROJECT
+
+removeProjectButton.addEventListener("click", function() {
+
+    if (projects.length === 0) {
+
+        alert("There are no projects to remove!");
+        return;
+
+    }
+
+    const confirmed = confirm(
+        "Remove the last project from your portfolio?"
+    );
+
+    if (confirmed) {
+
+        projects.pop();
+
+        saveProjects();
+        displayProjects();
+
+    }
+
+});
+
+
+// 10. INITIALIZE PROJECTS
+
+saveProjects();
+displayProjects();
+
+
+// 11. CONTACT FORM
+
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("visitorName").value.trim();
+
+    const email =
+        document.getElementById("visitorEmail").value.trim();
+
+    const message =
+        document.getElementById("visitorMessage").value.trim();
+
+    if (name.length < 2 || message.length < 5) {
+
+        formMessage.textContent =
+            "Please enter a valid name and message.";
+
+        return;
+
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+        formMessage.textContent =
+            "Please enter a valid email address.";
+
+        return;
+
+    }
+
+    formMessage.textContent =
+        "Thank you, " + name +
+        "! Your message has been entered successfully. Please email me directly to send it.";
+
+    contactForm.reset();
+
+});
+
 </script>
 
 </body>
